@@ -2,6 +2,7 @@
 import Card from "@/components/Card/page";
 import Image from "next/image";
 import { useState } from "react";
+import Link from "next/link";
 import {
   JobsData,
   CompaniesData,
@@ -19,13 +20,24 @@ const StudentHome = () => {
     <section className="w-full bg-[#F7FAFC]">
       <div className="max-w-[1440px] mx-auto">
         <div className="px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 py-4">
+          <div className="flex justify-between">
           <p className="text-xl sm:text-2xl md:text-3xl font-bold font-poppins text-[#0D141C]">
             Hello, Haroon
           </p>
+ 
+               <Link href="/profile">
+              <button className="px-4 py-2 cursor-pointer bg-[#1A78E5] hover:bg-[#156BC2] text-white text-[14px] leading-[21px] font-bold rounded-[12px]">
+                View Profile
+              </button>
+            </Link>
+                     </div>
 
-          <div className="flex flex-wrap gap-4 mt-4">
+          <div className="flex flex-wrap md:justify-between justify-center gap-4 mt-4">
+       
             {CardButtonText.map((item, index) => (
-              <Card key={index} buttonText={item} />
+              <Card     key={index} 
+    buttonText={item.title} 
+    route={item.route} />
             ))}
           </div>
 

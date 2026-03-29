@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 const Profile = () => {
   const [image, setImage] = useState<string | null>(null);
   const [name, setName] = useState<string>("Choose a name");
@@ -25,6 +26,13 @@ const Profile = () => {
     <section className="w-full">
       <div className="max-w-[1440px] mx-auto">
         <div className="lg:min-w-[960px] min-w-[300px]">
+          <div className="flex items-center md:justify-end justify-center px-5 pt-20">
+          <Link href="/studentDashboard">
+            <button className="bg-[#1A78E5] hover:bg-[#156BC2] leading-[21px]  text-[14px] text-white font-bold lg:px-20 md:px-15 px-10 md:py-3 py-2 rounded cursor-pointer ">
+              Back to Home
+            </button>
+            </Link>
+          </div>
           <div className="flex flex-col gap-3 items-center justify-center pt-5">
             <div className="relative w-32 h-32 rounded-full overflow-hidden bg-gray-300 flex items-center justify-center">
               {image ? (
@@ -39,6 +47,7 @@ const Profile = () => {
                 className="absolute inset-0 opacity-0 cursor-pointer"
               />
             </div>
+
             <h2 className="leading-[28px] font-poppins text-[22px] text-[#0D141C] ">
               {" "}
               {name}{" "}
@@ -108,6 +117,7 @@ const Profile = () => {
               </div>
             )}
           </div>
+
           <div className="flex flex-col lg:px-40 md:px-30 px-10 pt-5 pb-3 gap-5">
             <h1 className="text-[#0D141C] font-poppins leading-[28px] font-semibold text-[22px]">
               About

@@ -42,8 +42,8 @@ const CompaniesData = [
     }
 ]
   const CardButtonText = [
-    "Past Applications",
-    "Active Applications",
-    "Browse Companies",
+  { title: "Past Applications", route: "/pastApplications" },
+  { title: "Active Applications", route: "/activeApplicaions" },
+  { title: "Browse Companies", route: "/" },
   ];
   export { JobsData, CompaniesData, CardButtonText };

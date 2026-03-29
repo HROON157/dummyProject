@@ -11,7 +11,7 @@ const Navbar = () => {
 
   return (
     <nav className="w-full">
-      <div className="max-w-[1920px] mx-auto px-6 border border-[#E5E8EB]">
+      <div className="px-6 border border-[#E5E8EB]">
         
         <div className="flex justify-between h-16 items-center">
           
@@ -33,7 +33,7 @@ const Navbar = () => {
               <li><Link href="#" className="hover:text-blue-500">Internships</Link></li>
               <li><Link href="#" className="hover:text-blue-500">About Us</Link></li>
             </ul>
-            <Link href="/signin">
+            <Link href="/auth/signin">
             <button className="bg-[#E8EDF2] rounded-xl px-4 py-2 hover:bg-gray-200 transition cursor-pointer">
               Login
             </button>
@@ -44,7 +44,7 @@ const Navbar = () => {
           <button
             onClick={toggleMenu}
             aria-label="Toggle Menu"
-            className="md:hidden"
+            className="md:hidden cursor-pointer "
           >
             {isOpen ? (
               <X className="h-6 w-6" />
@@ -60,16 +60,16 @@ const Navbar = () => {
             isOpen ? "opacity-100" : "opacity-0 hidden"
           }`}
         >
-          <Link href="#" onClick={() => setIsOpen(false)} className="hover:text-blue-500">
+          <Link href="/" onClick={() => setIsOpen(false)} className="hover:text-blue-500">
             Home
           </Link>
-          <Link href="#" onClick={() => setIsOpen(false)} className="hover:text-blue-500">
+          <Link href="/projects" onClick={() => setIsOpen(false)} className="hover:text-blue-500">
             Projects
           </Link>
-          <Link href="#" onClick={() => setIsOpen(false)} className="hover:text-blue-500">
+          <Link href="/internships" onClick={() => setIsOpen(false)} className="hover:text-blue-500">
             Internships
           </Link>
-          <Link href="#" onClick={() => setIsOpen(false)} className="hover:text-blue-500">
+          <Link href="/about" onClick={() => setIsOpen(false)} className="hover:text-blue-500">
             About Us
           </Link>
 

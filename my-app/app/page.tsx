@@ -23,7 +23,7 @@ export default function Home() {
             headingText="For Students"
             paragraphText="Explore a wide range of projects and internships tailored to your skills and interests. Build your portfolio, gain valuable experience, and connect with leading companies."
             buttonText="Create Student Profile"
-            buttonUrl="/signup"
+            buttonUrl="/auth/signup"
           />
             <LandingPage
             image="/PictureTwo.png"
@@ -33,7 +33,7 @@ export default function Home() {
             headingText="For Companies"
             paragraphText="Find talented students to work on your projects and internships. Post opportunities, review applications, and connect with the next generation of professionals."
             buttonText="Create Company Profile"
-            buttonUrl="/signup"
+            buttonUrl="/auth/signup"
           />
         </div>
       </div>

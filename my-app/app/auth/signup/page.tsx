@@ -24,7 +24,7 @@ const SignUp = () => {
   password: "",
 });
 useEffect(()=>{
-  setCheckRole(role!);
+  setCheckRole(role ?? "");
   
 },[role])
 console.log("Check Role", checkRole);
@@ -61,17 +61,17 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
  const isValidPassword = (password: string): boolean => {
   return /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{8,}$/.test(password);
 };
-
-
-const isFormValid =
+const isStudent = checkRole === "student";
+const isFormValid = Boolean(
   formData.profile &&
   formData.email &&
-  formData.university &&
-  formData.company &&
-  formData.degreeProgram &&
   formData.password &&
   !errors.email &&
-  !errors.password;
+  !errors.password &&
+  (isStudent
+    ? formData.university && formData.degreeProgram
+    : formData.company)
+);
   return (
     <section className="w-full">
       <div className="max-w-[1440px] mx-auto py-[40px] md:py-[80px] px-4 flex justify-center">
@@ -142,7 +142,7 @@ const isFormValid =
               </label>
               <input
                 type="text"
-                name={checkRole == 'student' ? 'University' : 'Company'}
+                name={checkRole == 'student' ? 'university' : 'company'}
                 value={checkRole == 'student' ? formData.university : formData.company}
                 onChange={handleChange}
                 placeholder={`Enter your ${checkRole == 'student' ? 'University' : 'Company'} name`}
@@ -250,7 +250,7 @@ const isFormValid =
 
               <p className="text-center font-poppins text-[16px]">
                 Already have an account?{" "}
-                <Link href="/signin">
+                <Link href="/auth/signin">
                 <span className="underline underline-offset-4">Login</span>
                 </Link>
               </p>

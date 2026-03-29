@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import SignUp from "@/app/signup/page";
 interface LandingPageProps {
   image: string;
   imageInfo: string;
@@ -27,8 +26,12 @@ const LandingPage = ({
 const roleMap = {
   "Create Student Profile": "student",
   "Create Company Profile": "Hiring Manager",
-};
-const role = roleMap[buttonText];
+} as const;
+
+const role =
+  buttonText in roleMap
+    ? roleMap[buttonText as keyof typeof roleMap]
+    : undefined;
 
   return (
     <>    <div className="flex flex-col md:flex-row items-center gap-4 p-4">
@@ -44,6 +47,7 @@ const role = roleMap[buttonText];
         </div>
 
         <div className="pt-4">
+          
           <Link href={
             {
               pathname:buttonUrl,
